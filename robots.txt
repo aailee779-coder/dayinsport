@@ -1,3 +1,2 @@
-# Preview build — not for indexing. Production robots.txt allows all.
 User-agent: *
 Disallow: /
