@@ -15,6 +15,32 @@
   const frameRoot = new URL('.', poster.src);
   const motionOff = () => reduce.matches || document.documentElement.classList.contains('motion-reduced');
   const cache = new Map();
+  const sources = new Map();
+  const warmed = new Set();
+  const frameKey = (frame, width = innerWidth <= 700 ? 'small' : 'large') => width + '-' + String(frame).padStart(2, '0') + '.webp';
+  function source(key) {
+    if (!sources.has(key)) {
+      sources.set(key, fetch(new URL(key, frameRoot), {cache: 'force-cache'})
+        .then(response => { if (!response.ok) throw Error('Frame unavailable'); return response.blob(); })
+        .catch(error => { sources.delete(key); throw error; }));
+    }
+    return sources.get(key);
+  }
+  function warmSequence() {
+    const width = innerWidth <= 700 ? 'small' : 'large';
+    if (warmed.has(width) || motionOff()) return;
+    warmed.add(width);
+    // Download the small compressed sequence in advance; decode only needed frames.
+    const queue = Array.from({length: 49}, (_, frame) => frame)
+      .sort((a, b) => Math.abs(a - target * 48) - Math.abs(b - target * 48));
+    async function worker() {
+      while (queue.length) {
+        const key = frameKey(queue.shift(), width);
+        try { await source(key); } catch { /* Requested frames retry on demand. */ }
+      }
+    }
+    for (let i = 0; i < 4; i++) worker();
+  }
   let requested, visible, reading = false, inView = true, animation = 0;
   let position = 0, target = 0, step = -1, pinned = false;
 
@@ -27,21 +53,25 @@
     try {
       let image = cache.get(key);
       if (!image) {
-        image = new Image();
-        image.src = new URL(key, frameRoot).href;
-        await image.decode();
+        image = await createImageBitmap(await source(key));
         cache.set(key, image);
-        if (cache.size > 8) cache.delete(cache.keys().next().value);
+        if (cache.size > 12) {
+          const oldest = cache.keys().next().value;
+          cache.get(oldest).close();
+          cache.delete(oldest);
+        }
       }
-      if (!document.hidden && inView && (!motionOff() || key === requested)) {
-        if (canvas.width !== image.naturalWidth || canvas.height !== image.naturalHeight) {
-          canvas.width = image.naturalWidth;
-          canvas.height = image.naturalHeight;
+      if (!document.hidden && inView && key === requested) {
+        if (canvas.width !== image.width || canvas.height !== image.height) {
+          canvas.width = image.width;
+          canvas.height = image.height;
         }
         context.drawImage(image, 0, 0);
         canvas.hidden = false;
         visible = key;
-        hero.dataset.frame = String(Number(key.slice(-7, -5)));
+        const frame = Number(key.slice(-7, -5));
+        hero.dataset.frame = String(frame);
+        syncTimeline(frame / 48);
       }
     } catch {
       // Retain the poster or last decoded frame if the network is interrupted.
@@ -53,14 +83,19 @@
 
   function paint(value) {
     position = value;
-    const width = innerWidth <= 700 ? 'small' : 'large';
     const frame = Math.round(position * 48);
-    requested = width + '-' + String(frame).padStart(2, '0') + '.webp';
-    if (frame === 0 && !visible) hero.dataset.frame = '0';
-    else draw();
-    hero.style.setProperty('--assembly-progress', position);
-    hero.dataset.progress = position.toFixed(3);
-    const next = position < .25 ? 0 : position < .75 ? 1 : 2;
+    requested = frameKey(frame);
+    hero.dataset.scrollProgress = position.toFixed(3);
+    if (frame === 0 && !visible) {
+      hero.dataset.frame = '0';
+      syncTimeline(0);
+    } else draw();
+  }
+
+  function syncTimeline(value) {
+    hero.style.setProperty('--assembly-progress', value);
+    hero.dataset.progress = value.toFixed(3);
+    const next = value < .25 ? 0 : value < .75 ? 1 : 2;
     if (next !== step) {
       step = next;
       buttons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === step)));
@@ -70,9 +105,7 @@
 
   function tick() {
     animation = 0;
-    const gap = target - position;
-    paint(Math.abs(gap) < .002 || motionOff() ? target : position + gap * .2);
-    if (position !== target && inView && !document.hidden) animation = requestAnimationFrame(tick);
+    paint(target);
   }
 
   function aim(value) {
@@ -97,6 +130,7 @@
     if (pinned) scrollUpdate();
     else aim(step < 0 ? 0 : step / 2);
     paint(position);
+    warmSequence();
   }
 
   buttons.forEach((button, index) => button.addEventListener('click', () => {
