@@ -182,3 +182,15 @@
 .home-about-stats span{font-size:12px;line-height:1.5}
 @media(max-width:700px){.home-about-stats strong{font-size:clamp(30px,8.4vw,36px)}}
 @media(min-width:701px){.home-range-copy{min-height:204px}}
+
+/* Automatic hero transitions and a persistent pause control. */
+.home-showcase{position:relative}
+.home-rotation-toggle{position:absolute;z-index:6;top:20px;right:max(24px,calc((100% - 1280px)/2));display:flex;align-items:center;gap:10px;min-height:44px;border:1px solid #ffffff70;border-radius:40px;padding:10px 16px;background:#171717de;color:#fff;font:600 12px/1.4 Manrope,Arial,sans-serif;cursor:pointer;backdrop-filter:blur(12px)}
+.home-rotation-toggle:hover{background:#171717}
+.home-rotation-toggle:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.home-rotation-toggle svg{width:17px;height:17px}
+.home-showcase-panel.is-entering{animation:home-hero-reveal .5s ease both}
+@keyframes home-hero-reveal{from{opacity:0}to{opacity:1}}
+@media(max-width:700px){.home-rotation-toggle{top:16px;padding:9px 13px;font-size:11px}.home-showcase.is-enhanced .home-connect-panel{min-height:680px}}
+@media(prefers-reduced-motion:reduce){.home-showcase-panel.is-entering{animation:none}}
+.motion-reduced .home-showcase-panel.is-entering{animation:none}
