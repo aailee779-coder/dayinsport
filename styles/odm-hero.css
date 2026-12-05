@@ -1,0 +1,27 @@
+/* ODM private label: complete product photography and a calm editorial layout. */
+.odm-brand-hero{background:#f7f7f5;color:#191a19;color-scheme:light;padding:58px 0 54px;overflow:hidden}
+.odm-brand-layout{display:grid;grid-template-columns:.95fr 1.05fr;align-items:center;gap:64px;min-height:540px}
+.odm-brand-copy{min-width:0;padding:12px 0}
+.odm-brand-eyebrow{font-size:12px;line-height:1.4;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#b9402e;margin:0 0 24px}
+.odm-brand-copy h1{font-family:Barlow,Arial,sans-serif;font-size:clamp(64px,6.25vw,90px);font-weight:700;line-height:.99;letter-spacing:-.018em;max-width:11ch;margin:0;color:#191a19}
+.odm-brand-copy h1 span{display:block;color:#d95c46}
+.odm-brand-intro{font-size:18px;line-height:1.75;max-width:44ch;margin:26px 0 0;color:#5c605d}
+.odm-brand-actions{display:flex;align-items:center;flex-wrap:wrap;gap:20px 28px;margin-top:32px}
+.odm-brand-actions .button{min-height:50px;padding:12px 22px;gap:22px;font-size:14px}
+.odm-brand-range{display:inline-flex;align-items:center;gap:14px;min-height:48px;color:#242623;font-size:14px;font-weight:600;text-underline-offset:6px;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#9a9e98}
+.odm-brand-range svg{width:20px;height:20px}
+.odm-brand-range:hover{text-decoration-color:currentColor}
+.odm-brand-range:focus-visible{outline:2px solid #b9402e;outline-offset:5px}
+.odm-brand-options{display:flex;flex-wrap:wrap;gap:12px 24px;list-style:none;padding:22px 0 0;margin:36px 0 0;border-top:1px solid #daddd7;max-width:460px;font-size:13px;line-height:1.6;color:#565c55}
+.odm-brand-options li{display:flex;align-items:center;gap:9px}
+.odm-brand-options li:before{content:'';width:5px;height:5px;border-radius:50%;background:#d95c46;flex:none}
+.odm-brand-visual{min-width:0;margin:0;text-align:center}
+.odm-brand-product{position:relative;isolation:isolate;display:grid;place-items:center;min-height:500px;padding:14px 20px 18px}
+.odm-brand-product:before{content:'';position:absolute;z-index:-1;width:min(100%,480px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,#f1f1ed,#e9ebe5 76%)}
+.odm-brand-product img{display:block;width:auto;max-width:100%;height:470px;object-fit:contain;object-position:center;filter:drop-shadow(0 20px 15px #1c27131a)}
+.odm-brand-visual figcaption{font-size:11px;font-weight:500;letter-spacing:.045em;line-height:1.6;color:#6d746a;margin-top:16px}
+.odm-brand-visual figcaption span{padding:0 6px;color:#a6aba2}
+@media(max-width:1100px){.odm-brand-layout{gap:40px;grid-template-columns:1fr 1fr}.odm-brand-copy h1{font-size:76px}.odm-brand-intro{font-size:17px}.odm-brand-actions{gap:10px 20px}.odm-brand-product{min-height:460px;padding-inline:12px}.odm-brand-product img{height:430px}.odm-brand-product:before{width:100%}.odm-brand-options{gap:12px 18px}}
+@media(max-width:850px){.odm-brand-hero{padding:44px 0 48px}.odm-brand-layout{gap:30px}.odm-brand-copy h1{font-size:66px}.odm-brand-product{min-height:400px;padding-inline:6px}.odm-brand-product img{height:380px}.odm-brand-intro{font-size:16px}.odm-brand-options{font-size:12px;gap:10px 14px}.odm-brand-actions .button{font-size:13px;padding-inline:18px}.odm-brand-range{font-size:13px}}
+@media(max-width:700px){.odm-brand-hero{padding:36px 0 36px}.odm-brand-layout{grid-template-columns:1fr;gap:22px;min-height:0}.odm-brand-copy{padding:0}.odm-brand-eyebrow{font-size:11px;margin-bottom:18px}.odm-brand-copy h1{font-size:clamp(54px,14vw,72px);max-width:11ch}.odm-brand-intro{font-size:16px;line-height:1.7;max-width:42ch;margin-top:22px}.odm-brand-actions{margin-top:24px;gap:12px 22px}.odm-brand-actions .button{min-height:48px;font-size:13px;gap:16px}.odm-brand-range{font-size:13px;min-height:44px;gap:10px}.odm-brand-options{margin-top:24px;padding-top:18px;font-size:12px;gap:10px 20px;max-width:none}.odm-brand-product{min-height:340px;padding:12px 20px}.odm-brand-product:before{width:320px;max-width:100%}.odm-brand-product img{height:320px;max-width:100%}.odm-brand-visual figcaption{font-size:10px;margin-top:12px}}
+@media(max-width:370px){.odm-brand-copy h1{font-size:54px}.odm-brand-intro{font-size:15px}.odm-brand-actions{gap:8px 18px}.odm-brand-product{min-height:310px}.odm-brand-product img{height:290px}.odm-brand-options{font-size:11px;gap:10px 14px}}
