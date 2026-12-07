@@ -257,3 +257,20 @@
  .home-connected-hero{background:#fff}
  .home-connected-hero>.home-oem-background{left:24%;right:auto;width:82%;height:100%;object-fit:contain;object-position:center}
 }
+
+/* Keep every dartboard clear of the entire copy block. */
+@media(min-width:1001px){
+ .home-connected-hero>.home-oem-background{left:36%;width:70%}
+ .home-connected-hero .intro{max-width:440px}
+}
+@media(min-width:701px) and (max-width:1000px){
+ .home-connected-hero>.home-oem-background{left:40%;width:66%}
+ .home-connected-hero .home-showcase-copy h2{font-size:58px;max-width:8ch}
+ .home-connected-hero .intro{max-width:280px;font-size:17px}
+}
+@media(max-width:700px){
+ .home-connected-hero{background:#fff;min-height:760px;align-items:flex-start}
+ .home-connected-hero .home-showcase-copy{padding-block:88px 300px}
+ .home-connected-hero>.home-oem-background{inset:auto 0 24px;width:100%;height:250px;object-fit:contain;object-position:center}
+ .home-connected-hero::after{background:linear-gradient(180deg,#171717 0%,#333 56%,#5556 76%,#0001 100%)}
+}
