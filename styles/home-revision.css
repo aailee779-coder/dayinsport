@@ -240,3 +240,10 @@
  .home-connect-panel .home-connect-heading .eyebrow{font-size:10px;margin-bottom:22px}
  .home-connect-panel .home-connect-heading p:last-child{font-size:16px;margin-top:24px;max-width:30ch}
 }
+
+/* Screenshot corrections: product shifted right and catalogue link below copy. */
+.home-connect-panel .home-connect-description{font-size:20px;line-height:1.65;max-width:510px;margin:28px 0 0;color:#595959}
+.home-connect-panel .home-connect-learn{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-top:16px;color:#b73f2e;font-weight:600}
+@media(min-width:1001px){.home-connect-panel .home-connect-group{transform:translateX(clamp(0px,calc((100vw - 1280px)/2 - 24px),120px))}}
+@media(max-width:1000px) and (min-width:701px){.home-connect-panel .home-connect-description{font-size:17px}}
+@media(max-width:700px){.home-connect-panel .home-connect-description{font-size:16px;margin-top:24px;max-width:30ch}}
