@@ -247,3 +247,7 @@
 @media(min-width:1001px){.home-connect-panel .home-connect-group{transform:translateX(clamp(0px,calc((100vw - 1280px)/2 - 24px),120px))}}
 @media(max-width:1000px) and (min-width:701px){.home-connect-panel .home-connect-description{font-size:17px}}
 @media(max-width:700px){.home-connect-panel .home-connect-description{font-size:16px;margin-top:24px;max-width:30ch}}
+
+/* Full-width photographic hero, matching slide 02 with a slight rightward framing. */
+.home-connected-hero>.home-oem-background{width:calc(100% + 160px);max-width:none;object-position:left center}
+@media(max-width:700px){.home-connected-hero>.home-oem-background{width:100%;object-position:58% center}}
