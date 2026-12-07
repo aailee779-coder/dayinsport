@@ -1,0 +1,16 @@
+/* Homepage category links follow the client's sitemap order. */
+.home-categories{padding-block:72px;background:#fff;color:#171717;color-scheme:light}
+.home-categories .section-head{margin-bottom:36px}
+.home-categories .section-head h2{max-width:none}
+.home-categories .section-head>a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:5px;white-space:nowrap}
+.home-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px;list-style:none;padding:0;margin:0}
+.home-category-grid>li{min-width:0}
+.home-category-card{display:block;border-radius:12px;color:#202220}
+.home-category-image{display:grid;place-items:center;height:260px;padding:24px;background:#f4f4f3;border-radius:12px;overflow:hidden}
+.home-category-image img{display:block;width:100%;height:100%;max-height:212px;object-fit:contain;object-position:center}
+.home-category-card h3{font-family:Manrope,Arial,sans-serif;font-size:19px;font-weight:600;line-height:1.45;letter-spacing:-.015em;text-transform:none;min-height:2.9em;margin:18px 0 0;max-width:30ch}
+.home-category-card:hover h3{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.home-category-card:focus-visible{outline:3px solid #ad3826;outline-offset:6px}
+@media(max-width:1000px){.home-categories{padding-block:60px}.home-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 24px}.home-category-image{height:250px}.home-category-image img{max-height:202px}.home-category-card h3{font-size:18px}}
+@media(max-width:700px){.home-categories{padding-block:52px}.home-categories .section-head{margin-bottom:28px}.home-categories .section-head h2{font-size:42px}.home-categories .section-head>a{margin-top:14px;font-size:13px}.home-category-grid{gap:26px 16px}.home-category-image{height:180px;padding:16px;border-radius:10px}.home-category-image img{max-height:148px}.home-category-card h3{font-size:16px;line-height:1.4;min-height:4.2em;margin-top:14px;letter-spacing:-.01em}}
+@media(max-width:370px){.home-category-grid{column-gap:14px}.home-category-image{height:156px;padding:12px}.home-category-image img{max-height:132px}.home-category-card h3{font-size:15px}}
