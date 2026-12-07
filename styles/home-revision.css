@@ -220,3 +220,23 @@
 /* White backdrop for the connected-series hero. */
 .home-showcase .home-connect-panel{background:#fff}
 .home-showcase .home-connect-panel::before,.home-showcase .home-connect-panel::after{background:none}
+
+/* Connected series follows the left-copy, right-product hero structure. */
+.home-connect-panel>.wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:48px}
+.home-connect-panel .home-connect-heading{text-align:left;max-width:none;margin:0}
+.home-connect-panel .home-connect-heading .eyebrow{margin-bottom:24px}
+.home-connect-panel .home-connect-heading h2{font-size:clamp(56px,6.6vw,94px);line-height:.98;max-width:8ch}
+.home-connect-panel .home-connect-heading p:last-child{font-size:20px;line-height:1.65;max-width:510px;margin:28px 0 0}
+.home-connect-panel .home-connect-group{width:100%;margin:0}
+.home-connect-panel .home-connect-group img{max-height:none}
+@media(max-width:1000px) and (min-width:701px){
+ .home-connect-panel>.wrap{gap:24px;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+ .home-connect-panel .home-connect-heading h2{font-size:58px}
+ .home-connect-panel .home-connect-heading p:last-child{font-size:17px}
+}
+@media(max-width:700px){
+ .home-connect-panel>.wrap{grid-template-columns:1fr;gap:36px}
+ .home-connect-panel .home-connect-heading h2{font-size:55px}
+ .home-connect-panel .home-connect-heading .eyebrow{font-size:10px;margin-bottom:22px}
+ .home-connect-panel .home-connect-heading p:last-child{font-size:16px;margin-top:24px;max-width:30ch}
+}
