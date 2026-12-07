@@ -216,3 +216,7 @@
 .home-connect-group{display:block;width:min(100%,1100px);margin-inline:auto}
 .home-connect-group img{display:block;width:100%;height:auto;max-height:470px;object-fit:contain}
 .home-connect-group:focus-visible{outline:2px solid var(--signal);outline-offset:6px}
+
+/* White backdrop for the connected-series hero. */
+.home-showcase .home-connect-panel{background:#fff}
+.home-showcase .home-connect-panel::before,.home-showcase .home-connect-panel::after{background:none}
