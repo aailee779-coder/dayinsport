@@ -211,3 +211,8 @@
  .home-about-art>img{aspect-ratio:1.35;border-radius:12px}
  .home-design-words>span{font-size:clamp(26px,7.6vw,32px)}
 }
+
+/* Supplied photograph for the third homepage hero slide. */
+.home-connect-group{display:block;width:min(100%,1100px);margin-inline:auto}
+.home-connect-group img{display:block;width:100%;height:auto;max-height:470px;object-fit:contain}
+.home-connect-group:focus-visible{outline:2px solid var(--signal);outline-offset:6px}
