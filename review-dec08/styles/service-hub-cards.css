@@ -1,24 +1,20 @@
-/* Six original resources, with DAYIN's coral and charcoal visual language. */
-.service-hub{--resource-accent:#e96850;--resource-ink:#20201f;--resource-muted:#625e5b;--resource-border:#e3dcd6;background:#faf9f7}
-.service-hub .service-resource-grid{gap:24px}
-.service-hub .service-resource-card{position:relative;isolation:isolate;overflow:hidden;min-height:350px;padding:28px 30px 22px;border:1px solid var(--resource-border);border-radius:18px;background:radial-gradient(ellipse at 100% 0%,#fbe4dc 0%,#fff9f5 35%,#fff 70%);box-shadow:0 4px 12px #30231c04,0 18px 32px #30231c04;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;scroll-margin-block:120px 24px}
-.service-hub .service-resource-card::before{content:"";position:absolute;left:30px;top:0;width:42px;height:3px;background:var(--resource-accent);border-radius:0 0 4px 4px;transition:width .22s ease}
-.service-hub .service-resource-card::after{content:"";position:absolute;width:180px;height:180px;border:1px solid #e9685010;border-radius:50%;right:-70px;top:-100px;z-index:-1;box-shadow:0 0 0 22px #e9685005,0 0 0 44px #e9685004}
-.resource-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;min-height:54px}
-.service-hub .service-resource-number{margin:0;display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.12em;color:#81736a}
-.service-hub .service-resource-number::before{content:"";width:18px;height:1px;background:var(--resource-accent)}
-.resource-icon{display:grid;place-items:center;width:54px;height:54px;color:var(--resource-accent);background:var(--resource-ink);border-radius:15px;box-shadow:0 7px 15px #39211912;transform:rotate(-4deg);transition:transform .22s ease}
-.resource-icon svg{width:29px;height:29px;transform:rotate(4deg)}
-.service-hub .service-resource-grid h2{position:relative;font-size:36px;line-height:1.1;letter-spacing:-.015em;color:var(--resource-ink);margin:0 0 16px}
-.service-hub .service-resource-grid p{color:var(--resource-muted);font-size:15px;line-height:1.65;margin:0 0 28px;max-width:34ch}
-.resource-card-action{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;margin-top:auto;border-top:1px solid #e9e2dc;padding-top:16px;color:var(--resource-ink);font-size:13px;font-weight:600;line-height:1.4}
-.resource-action-arrow{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid #dfd7d0;background:#fff;transition:background .22s ease,border-color .22s ease,transform .22s ease}
-.resource-action-arrow svg{width:21px;height:21px}
-.service-hub .service-resource-card:is(:hover,:focus-visible){transform:translateY(-4px);border-color:var(--resource-accent);box-shadow:0 12px 32px #5c2e1812}
+/* Photograph-led resources, retaining the six-card grid. */
+.service-hub{background:#fff}
+.service-hub .service-resource-grid{gap:32px 24px}
+.service-hub .service-resource-card{display:flex;flex-direction:column;min-height:0;padding:0;border:1px solid #d9d9d6;border-radius:4px;background:#fff;overflow:hidden;box-shadow:none;transition:border-color .18s;scroll-margin-block:120px 24px}
+.resource-photo{height:190px;overflow:hidden;background:#ececeb;border-bottom:1px solid #e1e1de}
+.resource-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.resource-photo--buyer img,.resource-photo--games img{object-fit:contain}
+.resource-photo--catalogue img{object-fit:contain;padding:12px;background:#f0f0ed}
+.resource-photo--glossary img{transform:scale(1.6);object-position:50% 25%}
+.resource-card-body{display:flex;flex-direction:column;flex:1;padding:25px 28px 22px}
+.service-hub .service-resource-number{font-size:11px;letter-spacing:.1em;color:#777;margin:0 0 16px}
+.service-hub .service-resource-grid h2{font-size:34px;line-height:1.1;letter-spacing:-.01em;margin:0 0 14px;color:#191919}
+.service-hub .service-resource-grid p{font-size:15px;line-height:1.6;color:#595959;margin:0 0 28px;max-width:34ch}
+.resource-card-action{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:13px;font-weight:600;line-height:1.5;margin-top:auto;padding-top:16px;border-top:1px solid #e3e3df;color:#191919}
+.resource-card-action svg{width:21px;height:21px;flex:none}
+.service-hub .service-resource-card:is(:hover,:focus-visible){transform:none;box-shadow:none;border-color:#555}
+.service-resource-card:is(:hover,:focus-visible) .resource-card-action{color:#a43b27;text-decoration:underline;text-underline-offset:4px}
 .service-hub .service-resource-card:focus-visible{outline:2px solid #a43b27;outline-offset:4px}
-.service-resource-card:is(:hover,:focus-visible)::before{width:76px}
-.service-resource-card:is(:hover,:focus-visible) .resource-icon{transform:rotate(0deg)}
-.service-resource-card:is(:hover,:focus-visible) .resource-action-arrow{background:var(--resource-accent);border-color:var(--resource-accent);transform:rotate(-35deg)}
-@media(max-width:1100px){.service-hub .service-resource-grid h2{font-size:34px}}
-@media(max-width:700px){.service-hub .service-resource-card{min-height:320px;padding:24px}.service-hub .service-resource-card::before{left:24px}.service-hub .service-resource-grid h2{font-size:34px}.resource-card-head{margin-bottom:20px}.service-hub .service-resource-grid p{margin-bottom:24px}}
-@media(prefers-reduced-motion:reduce){.service-hub .service-resource-card,.service-hub .service-resource-card::before,.resource-icon,.resource-action-arrow{transition:none}.service-hub .service-resource-card:is(:hover,:focus-visible){transform:none}.service-resource-card:is(:hover,:focus-visible) .resource-action-arrow{transform:none}}
+@media(max-width:700px){.resource-photo{height:180px}.resource-card-body{padding:24px}.service-hub .service-resource-grid h2{font-size:32px}.service-hub .service-resource-grid{gap:24px}}
+@media(prefers-reduced-motion:reduce){.service-hub .service-resource-card{transition:none}}

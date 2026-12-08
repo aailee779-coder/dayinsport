@@ -67,3 +67,41 @@ html:has(.r1203){color-scheme:dark;scrollbar-color:#555 #000}
 .dayin-know-dart :is(section,[id]){scroll-margin-top:calc(var(--service-header-height,87px) + 80px)}
 .dayin-know-dart .g-light p,.dayin-know-dart .g-light li{color:#64646a}.dayin-know-dart .g-light summary{color:#1d1d1f}
 @media(max-width:734px){.dayin-know-dart .u-ln-r>a:not(.u-buy){display:none}.dayin-know-dart .u-ln-in{min-height:58px}.dayin-know-dart .r-title{font-size:46px}}
+
+/* Use one measured anchor offset, not both page padding and section margins. */
+html:has(.dayin-know-dart){scroll-padding-top:var(--know-dart-offset,160px)}
+.dayin-know-dart.r1203-guide :is(section,[id]){scroll-margin-top:0}
+.dayin-know-dart.r1203-guide>.g-chapters{margin-top:0!important;flex-wrap:nowrap;padding-block:10px;gap:24px}
+.dayin-know-dart.r1203-guide>.g-chapters>span{width:auto;flex:none;margin:0 auto 0 0}
+.dayin-know-dart.r1203-guide>.g-chapters a{flex:none}
+.dayin-know-dart.r1203-guide>.g-chapters a[aria-current="location"]{color:#00df64;text-decoration:underline;text-underline-offset:8px}
+.dayin-know-dart .g-section-head{max-width:none;margin-bottom:36px}
+.dayin-know-dart .g-section-head h2{white-space:nowrap;font-size:clamp(30px,4vw,58px);line-height:1.1;max-width:none}
+.dayin-know-dart .g-hero h1{white-space:nowrap;font-size:clamp(30px,4.8vw,76px);line-height:1.1}
+.dayin-know-dart.r1203-guide>.r-section{padding-block:48px;min-height:calc(100svh - var(--know-dart-offset,160px));box-sizing:border-box}
+.dayin-know-dart.r1203-guide>.g-stance{padding-top:48px!important}
+@media(max-width:1100px){.dayin-know-dart.r1203-guide>.g-chapters>span{display:none}}
+@media(max-width:734px){.dayin-know-dart .g-section-head h2{font-size:clamp(27px,7.5vw,36px)}.dayin-know-dart .g-section-head{margin-bottom:28px}.dayin-know-dart.r1203-guide>.r-section{padding-block:32px}.dayin-know-dart.r1203-guide>.g-stance{padding-top:32px!important}}
+/* Keep the default lesson panel in view on desktop after a chapter jump. */
+@media(min-width:1101px){
+ .dayin-know-dart.r1203-guide>.r-section{padding-block:32px}
+ .dayin-know-dart.r1203-guide>.g-stance{padding-top:32px!important}
+ .dayin-know-dart .g-section-head{margin-bottom:24px}
+ .dayin-know-dart .g-section-head .r-eyebrow{margin-bottom:12px}
+ .dayin-know-dart .g-section-head h2{font-size:50px}
+ .dayin-know-dart .g-section-head>p:not(.r-eyebrow){margin-top:12px;font-size:18px;line-height:1.5}
+ .dayin-know-dart .g-learn-image{height:210px;padding:16px}
+ .dayin-know-dart .g-learn-copy{padding:22px 26px}
+ .dayin-know-dart .g-learn-copy h3{margin-bottom:14px}
+ .dayin-know-dart .g-feet{height:170px}
+ .dayin-know-dart .g-line-rule{margin-top:16px;padding:16px 24px}
+ .dayin-know-dart .g-throw-panel{min-height:360px}
+ .dayin-know-dart .g-throw-image{height:360px}
+ .dayin-know-dart .g-throw-copy{padding:30px 40px}
+ .dayin-know-dart .g-scoring-panel{padding:32px;gap:48px}
+ .dayin-know-dart .g-scoring-board .g-board{max-height:400px}
+ .dayin-know-dart .g-rule-card{padding:24px}
+ .dayin-know-dart .g-rule-preview{height:140px;margin-block:18px}
+ .dayin-know-dart .g-parts-image img{max-height:450px}
+}
+@media(min-width:1101px){.dayin-know-dart .g-stance .g-feet{height:145px}.dayin-know-dart .g-stance .g-learn-copy{padding:18px 22px}.dayin-know-dart .g-stance .g-learn-copy>p{font-size:16px;line-height:1.5;margin-top:10px}.dayin-know-dart .g-stance .g-line-rule{padding:12px 20px}}
