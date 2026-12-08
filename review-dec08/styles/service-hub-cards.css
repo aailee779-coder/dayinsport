@@ -7,34 +7,26 @@
 }
 
 .service-hub .service-resource-card {
-  --card-text: var(--ink);
-  --card-copy: var(--muted);
-  --card-edge: #d7d7d2;
-  --card-rule: #e3e3df;
-  --card-cta: var(--ink);
-  --card-hover: #a63d29;
+  --card-orange: #bc4a25;
+  --card-active: #a94121;
   min-height: 248px;
   padding: 28px 30px 20px;
-  border: 1px solid var(--card-edge);
+  border: 1px solid transparent;
   border-radius: 12px;
-  background: var(--paper);
-  transition: border-color 160ms ease;
+  background: var(--card-orange);
+  color: #fff;
+  transition: background-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
   scroll-margin-block: 120px 24px;
 }
 
 .service-hub .service-resource-card.is-catalogue {
-  --card-text: #fff;
-  --card-copy: #d3d1cd;
-  --card-edge: var(--ink);
-  --card-rule: #515150;
-  --card-cta: #ff9a84;
-  --card-hover: #ffc2b3;
-  background: var(--ink);
+  --card-orange: #ad3e1d;
+  --card-active: #a03517;
 }
 
 .service-hub .service-resource-card h2 {
   margin: 0 0 12px;
-  color: var(--card-text);
+  color: inherit;
   font-size: clamp(30px, 3vw, 42px);
   line-height: 1.06;
 }
@@ -42,7 +34,7 @@
 .service-hub .service-resource-card p {
   max-width: 34ch;
   margin: 0 0 24px;
-  color: var(--card-copy);
+  color: inherit;
   font-size: 16px;
   line-height: 1.6;
 }
@@ -54,7 +46,6 @@
 }
 
 .is-catalogue p strong {
-  color: var(--card-text);
   font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   font-size: 56px;
   font-weight: 700;
@@ -68,8 +59,8 @@
   gap: 20px;
   margin-top: auto;
   padding-top: 16px;
-  border-top: 1px solid var(--card-rule);
-  color: var(--card-cta);
+  border-top: 1px solid rgb(255 255 255 / 35%);
+  color: inherit;
   font-size: 14px;
   font-weight: 700;
   line-height: 1.5;
@@ -80,23 +71,62 @@
   font-size: 22px;
   font-weight: 400;
   line-height: 1;
+  transition: transform 200ms ease;
 }
 
 .service-hub .service-resource-card:is(:hover, :focus-visible) {
-  border-color: var(--card-hover);
+  border-color: transparent;
   box-shadow: none;
   transform: none;
 }
 
-.service-resource-card:is(:hover, :focus-visible) .resource-card-action {
-  color: var(--card-hover);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.service-hub .service-resource-card:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  background: var(--card-active);
 }
 
-.service-hub .service-resource-card:focus-visible {
-  outline: 2px solid #a63d29;
-  outline-offset: 3px;
+@media (hover: hover) and (pointer: fine) {
+  .service-hub .service-resource-card:hover {
+    background: var(--card-active);
+  }
+
+  .service-resource-card:hover .resource-card-action {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  html:not(.motion-reduced) .service-hub .service-resource-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgb(80 34 20 / 15%);
+  }
+
+  html:not(.motion-reduced) .service-resource-card:hover .resource-card-action > span {
+    transform: translateX(5px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js:not(.motion-reduced) .service-hub .motion-enter:not(.in-view, :focus-within) {
+    transform: translateY(12px);
+  }
+
+  .service-hub .motion-enter.in-view {
+    transition: opacity 380ms ease var(--reveal-delay, 0s),
+      transform 430ms cubic-bezier(.2, .65, .25, 1) var(--reveal-delay, 0s);
+  }
+
+  .js .service-hub .motion-enter:focus-within {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  html:not(.motion-reduced) .service-resource-card:focus-visible .resource-card-action > span {
+    transform: translateX(5px);
+  }
 }
 
 @media (max-width: 700px) {
@@ -107,7 +137,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .service-hub .service-resource-card {
+  .service-hub .service-resource-card,
+  .resource-card-action > span {
     transition: none;
   }
 }
