@@ -61,23 +61,8 @@
   line-height: 1.6;
 }
 
-.service-hub .is-catalogue p {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.service-hub .is-catalogue p strong {
-  flex: none;
-  color: var(--ink, #171717);
-  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  font-size: 50px;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.service-hub .is-catalogue p > span {
-  max-width: 12ch;
+.service-hub .is-catalogue h2 {
+  white-space: nowrap;
 }
 
 .resource-card-action {
@@ -164,6 +149,10 @@
 
   .service-hub .service-resource-card h2 {
     font-size: 36px;
+  }
+
+  .service-hub .is-catalogue h2 {
+    font-size: clamp(28px, 9vw, 36px);
   }
 }
 
