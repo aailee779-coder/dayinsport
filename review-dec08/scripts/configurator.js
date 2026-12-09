@@ -1,4 +1,4 @@
-import {segmentTypes,faceColours,renderSegment,renderSegmentFacts} from './segments.mjs';
+import {segmentTypes,faceColours,renderSegment,renderSegmentFacts} from './segments.mjs?v=83a9ea60b0';
 const find=(list,code)=>list.find(s=>s.code===code)||list[0];
 const displayNames={C:'LCD',S:'flexible-light LCD',L:'backlit LCD',E:'LED seven-segment'};
 const read=(form,name)=>form.querySelector(`[name="${name}"]:checked`)?.value||form.elements.namedItem(name)?.value||'';
