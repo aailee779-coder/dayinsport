@@ -1,0 +1,7 @@
+/* Keep every game screen complete and use the supplied 4:3 proportions. */
+.game-library .game-grid img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;padding:0;background:#f5f5f5}
+.game-library .game-placeholder{height:auto;aspect-ratio:4/3;padding:0}
+@media(max-width:520px){
+ .game-library .game-grid{grid-template-columns:1fr;gap:36px}
+ .game-library .game-grid p{font-size:16px;line-height:1.7}
+}

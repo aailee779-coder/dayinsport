@@ -1,0 +1,45 @@
+/* Keep each caption and its required indicator in one label row. */
+[data-quote] .form-grid > label {
+  min-width: 0;
+}
+[data-quote] .form-grid .form-field-label {
+  display: block;
+  font-weight: 600;
+  line-height: 1.5;
+}
+[data-quote] .form-field-label [data-contact-label] {
+  font-weight: inherit;
+}
+[data-quote] .form-field-label .required-mark {
+  display: inline;
+  white-space: nowrap;
+  font-weight: inherit;
+}
+[data-quote] .form-grid > label > :is(input, select) {
+  height: 52px;
+  min-height: 52px;
+}
+/* Respond to the form's available space, including narrow desktop sidebars. */
+.quote-form .form-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+}
+.quote-form > .required-note,
+.builder-form .required-note {
+  margin-bottom: 16px;
+}
+.quote-form .optional-project {
+  margin-top: 24px;
+}
+/* Contact anchors clear the measured sticky header without double offsets. */
+html:has(.final-cta#contact),
+html:has(.quote-page) {
+  scroll-padding-top: calc(var(--review-header-height, var(--header-height, 88px)) + 16px);
+}
+.final-cta#contact {
+  scroll-margin-top: 0;
+}
+@media (max-width: 700px) {
+  .quote-form .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

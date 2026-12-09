@@ -3,53 +3,81 @@
 }
 
 .service-hub .service-resource-grid {
-  gap: 20px;
+  gap: 24px;
+  align-items: stretch;
 }
 
 .service-hub .service-resource-card {
-  --card-orange: #bc4a25;
-  --card-active: #a94121;
-  min-height: 248px;
-  padding: 28px 30px 20px;
-  border: 1px solid transparent;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #d9d9d5;
   border-radius: 12px;
-  background: var(--card-orange);
-  color: #fff;
-  transition: background-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+  background: #fff;
+  color: var(--ink, #171717);
+  box-shadow: 0 2px 8px rgb(23 23 23 / 2%);
+  transition: border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
   scroll-margin-block: 120px 24px;
 }
 
-.service-hub .service-resource-card.is-catalogue {
-  --card-orange: #ad3e1d;
-  --card-active: #a03517;
+.resource-card-media {
+  display: block;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 1619 / 971;
+  overflow: hidden;
+  background: #151719;
+}
+
+.resource-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  filter: none;
+  transform: none;
+}
+
+.resource-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 28px 28px 22px;
 }
 
 .service-hub .service-resource-card h2 {
   margin: 0 0 12px;
   color: inherit;
-  font-size: clamp(30px, 3vw, 42px);
+  font-size: clamp(30px, 3vw, 40px);
   line-height: 1.06;
 }
 
 .service-hub .service-resource-card p {
   max-width: 34ch;
   margin: 0 0 24px;
-  color: inherit;
+  color: #5a5a5a;
   font-size: 16px;
   line-height: 1.6;
 }
 
 .service-hub .is-catalogue p {
   display: flex;
-  align-items: baseline;
-  gap: 12px;
+  align-items: center;
+  gap: 14px;
 }
 
-.is-catalogue p strong {
+.service-hub .is-catalogue p strong {
+  flex: none;
+  color: var(--ink, #171717);
   font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  font-size: 56px;
+  font-size: 50px;
   font-weight: 700;
   line-height: 1;
+}
+
+.service-hub .is-catalogue p > span {
+  max-width: 12ch;
 }
 
 .resource-card-action {
@@ -57,10 +85,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
+  min-height: 44px;
   margin-top: auto;
   padding-top: 16px;
-  border-top: 1px solid rgb(255 255 255 / 35%);
-  color: inherit;
+  border-top: 1px solid #dededb;
+  color: var(--ink, #171717);
   font-size: 14px;
   font-weight: 700;
   line-height: 1.5;
@@ -75,22 +104,17 @@
 }
 
 .service-hub .service-resource-card:is(:hover, :focus-visible) {
-  border-color: transparent;
-  box-shadow: none;
+  border-color: #a8a8a3;
+  background: #fff;
   transform: none;
 }
 
 .service-hub .service-resource-card:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
-  background: var(--card-active);
+  outline: 3px solid var(--ink, #171717);
+  outline-offset: 4px;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .service-hub .service-resource-card:hover {
-    background: var(--card-active);
-  }
-
   .service-resource-card:hover .resource-card-action {
     text-decoration: underline;
     text-underline-offset: 4px;
@@ -100,7 +124,7 @@
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   html:not(.motion-reduced) .service-hub .service-resource-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 16px rgb(80 34 20 / 15%);
+    box-shadow: 0 12px 24px rgb(23 23 23 / 8%);
   }
 
   html:not(.motion-reduced) .service-resource-card:hover .resource-card-action > span {
@@ -130,9 +154,16 @@
 }
 
 @media (max-width: 700px) {
-  .service-hub .service-resource-card {
-    min-height: 204px;
-    padding: 24px 24px 18px;
+  .service-hub .service-resource-grid {
+    gap: 24px;
+  }
+
+  .resource-card-content {
+    padding: 24px 24px 20px;
+  }
+
+  .service-hub .service-resource-card h2 {
+    font-size: 36px;
   }
 }
 
