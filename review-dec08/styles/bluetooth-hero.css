@@ -1,0 +1,16 @@
+.editorial-hero > .wrap:has(.bluetooth-hero-title) {
+  container-type: inline-size;
+}
+
+.editorial-hero h1.bluetooth-hero-title {
+  font-size: min(84px, 6.3cqi);
+  max-width: 65%;
+  text-wrap: wrap;
+}
+
+@media (max-width: 700px) {
+  .editorial-hero h1.bluetooth-hero-title {
+    font-size: min(56px, 9.8cqi);
+    max-width: 100%;
+  }
+}
