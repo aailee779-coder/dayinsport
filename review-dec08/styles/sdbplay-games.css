@@ -1,0 +1,16 @@
+.sdbplay-games .game-category-links a { text-transform: uppercase; }
+/* Keep the phone scoreboards at their landscape proportions. */
+.sdbplay-games .game-grid img {
+  aspect-ratio: 2.145;
+  object-fit: cover;
+}
+/* The root already provides 104px of scroll padding. */
+.sdbplay-games .game-category {
+  scroll-margin-top: calc(var(--service-header-height, 82px) + var(--games-nav-height, 78px) + 24px - 104px);
+}
+.sdbplay-games .game-category:last-child { margin-bottom: 0; }
+.sdbplay-games { padding-bottom: 0; }
+@media (max-width: 600px) {
+  .sdbplay-games .game-category-links { display: grid; grid-template-columns: 1fr 1fr; }
+  .sdbplay-games .game-category-links a { justify-content: center; padding-inline: 4px; }
+}
