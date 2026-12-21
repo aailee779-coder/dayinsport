@@ -10,6 +10,26 @@
 }
 .sdbplay-games .game-category:last-child { margin-bottom: 0; }
 .sdbplay-games { padding-bottom: 0; }
+/* Keep the original category anchors for existing links. */
+.sdbplay-games :is(#sdb-classic, #sdb-modes) .game-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 701px) {
+  .sdbplay-games :is(#sdb-classic, #sdb-modes) article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    column-gap: clamp(24px, 4vw, 64px);
+    grid-template-rows: auto auto;
+  }
+  .sdbplay-games :is(#sdb-classic, #sdb-modes) img {
+    grid-row: 1 / 3;
+    align-self: center;
+  }
+  .sdbplay-games :is(#sdb-classic, #sdb-modes) h3 {
+    align-self: end;
+    margin: 0 0 12px;
+  }
+}
 @media (max-width: 600px) {
   .sdbplay-games .game-category-links { display: grid; grid-template-columns: 1fr 1fr; }
   .sdbplay-games .game-category-links a { justify-content: center; padding-inline: 4px; }
